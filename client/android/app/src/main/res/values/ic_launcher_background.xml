@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 取自 ablaze图标.png 四角背景色 srgb(89.4%, 87.8%, 84.6%) -->
+    <color name="ic_launcher_background">#E4E0D8</color>
+</resources>

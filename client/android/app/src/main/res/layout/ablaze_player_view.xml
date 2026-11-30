@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ablaze 播放器布局：按照 EasyBangumi-main 的 FullScreen 播放器层级摆放 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ExoPlayer 原生渲染层 -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/exo_player_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible" />
+
+    <!-- 加载遮罩：EasyBangumi ProgressBox 居中 -->
+    <FrameLayout
+        android:id="@+id/player_loading_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/player_loading_progress"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="#0083FF"
+            style="?android:attr/progressBarStyleLarge" />
+    </FrameLayout>
+
+    <!-- 亮度提示 -->
+    <LinearLayout
+        android:id="@+id/player_brightness_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:background="@drawable/toast_bg"
+        android:padding="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="☀"
+            android:textSize="32sp" />
+        <TextView
+            android:id="@+id/player_brightness_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="亮度 50%"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- 音量提示 -->
+    <LinearLayout
+        android:id="@+id/player_volume_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:background="@drawable/toast_bg"
+        android:padding="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔊"
+            android:textSize="32sp" />
+        <TextView
+            android:id="@+id/player_volume_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="音量 50%"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- 快进提示 -->
+    <TextView
+        android:id="@+id/player_seek_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="00:00 / 00:00"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:background="@drawable/toast_bg"
+        android:padding="12dp"
+        android:visibility="gone" />
+
+    <!-- 顶部工具栏：返回 + 标题 + 电量 + 更多 -->
+    <LinearLayout
+        android:id="@+id/player_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/gradient_top">
+
+        <ImageButton
+            android:id="@+id/player_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="center"
+            android:contentDescription="返回" />
+
+        <TextView
+            android:id="@+id/player_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="视频标题"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <ImageButton
+            android:id="@+id/player_favorite"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_star_border"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="center"
+            android:contentDescription="收藏" />
+
+        <ImageView
+            android:id="@+id/player_battery_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_battery"
+            android:contentDescription="电量" />
+
+        <TextView
+            android:id="@+id/player_battery_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="100%"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:layout_marginStart="2dp" />
+
+        <Space
+            android:layout_width="16dp"
+            android:layout_height="1dp" />
+
+        <ImageButton
+            android:id="@+id/player_more"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_more_vert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="center"
+            android:contentDescription="更多" />
+
+        <Space
+            android:layout_width="16dp"
+            android:layout_height="1dp" />
+    </LinearLayout>
+
+    <!-- 右侧工具栏：截图 + 录制，位置与 EasyBangumi FullScreenRightToolBar 一致 -->
+    <FrameLayout
+        android:id="@+id/player_rhs_bar"
+        android:layout_width="64dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="64dp">
+
+            <ImageButton
+                android:id="@+id/player_screenshot"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_camera"
+                android:background="@drawable/circle_bg_60"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:contentDescription="截图" />
+
+            <ImageButton
+                android:id="@+id/player_record"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_videocam"
+                android:background="@drawable/circle_bg_60"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:contentDescription="录制" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 底部控制栏：播放/下一集/时间/进度/选集/倍速/全屏 -->
+    <LinearLayout
+        android:id="@+id/player_control_bar"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/gradient_bottom"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="8dp">
+
+        <ImageButton
+            android:id="@+id/player_play_pause"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_play"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="4dp"
+            android:scaleType="centerInside"
+            android:contentDescription="播放/暂停" />
+
+        <ImageButton
+            android:id="@+id/player_next"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_next"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="4dp"
+            android:scaleType="centerInside"
+            android:contentDescription="下一集" />
+
+        <TextView
+            android:id="@+id/player_current_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp" />
+
+        <SeekBar
+            android:id="@+id/player_seekbar"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:max="100"
+            android:progressTint="#0083FF"
+            android:thumbTint="#0083FF"
+            android:progressBackgroundTint="#99FFFFFF"
+            android:secondaryProgressTint="#CCFFFFFF" />
+
+        <TextView
+            android:id="@+id/player_total_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp" />
+
+        <TextView
+            android:id="@+id/player_episodes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="选集"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="8dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/player_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="倍速"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:padding="8dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageButton
+            android:id="@+id/player_fullscreen"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_close_fullscreen"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="4dp"
+            android:scaleType="centerInside"
+            android:contentDescription="退出全屏" />
+    </LinearLayout>
+
+    <!-- 锁定按钮：居中偏左，位置与 EasyBangumi LockBtn 一致 -->
+    <ImageButton
+        android:id="@+id/player_lock"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="start|center_vertical"
+        android:src="@drawable/ic_lock_open"
+        android:background="@drawable/circle_bg_60"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:contentDescription="锁定" />
+
+    <!-- 右侧滑面板：倍速/选集/画面比例共用 -->
+    <FrameLayout
+        android:id="@+id/player_side_panel"
+        android:layout_width="180dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="#99000000"
+        android:visibility="gone">
+
+        <ScrollView
+            android:id="@+id/player_panel_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/player_panel_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="24dp"
+                android:paddingBottom="24dp" />
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- 播放失败重试 UI -->
+    <FrameLayout
+        android:id="@+id/player_retry_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC05070D"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#F20B1018"
+            android:padding="24dp"
+            android:minWidth="250dp"
+            android:elevation="10dp"
+            android:alpha="0.98">
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/clicli_thumb"
+                android:contentDescription="播放失败" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="播放失败"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
+            <TextView
+                android:id="@+id/player_retry_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="视频加载失败"
+                android:textColor="#B3FFFFFF"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:maxLines="4"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="18dp" />
+            <TextView
+                android:id="@+id/player_retry_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="重新加载"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/player_retry_bg"
+                android:paddingStart="34dp"
+                android:paddingEnd="34dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ffzy__28356",
+    "name": "凡人修仙传",
+    "episodes": [
+      1,
+      2,
+      3
+    ],
+    "ep": 1,
+    "ok": true,
+    "ms": 11934,
+    "has": true,
+    "t": 1.3,
+    "dur": 1267.9,
+    "w": 1920,
+    "paused": false,
+    "err": false
+  },
+  {
+    "id": "ffzy__28356",
+    "name": "凡人修仙传",
+    "episodes": [
+      1,
+      2,
+      3
+    ],
+    "ep": 2,
+    "ok": true,
+    "ms": 2111,
+    "has": true,
+    "t": 1.1,
+    "dur": 1121.1,
+    "w": 1920,
+    "paused": false,
+    "err": false
+  },
+  {
+    "id": "ffzy__28356",
+    "name": "凡人修仙传",
+    "episodes": [
+      1,
+      2,
+      3
+    ],
+    "ep": 3,
+    "ok": true,
+    "ms": 5119,
+    "has": true,
+    "t": 1.9,
+    "dur": 1168.8,
+    "w": 1920,
+    "paused": false,
+    "err": false
+  }
+]

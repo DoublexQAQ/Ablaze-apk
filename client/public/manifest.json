@@ -1,0 +1,18 @@
+{
+  "name": "Ablaze",
+  "short_name": "Ablaze",
+  "description": "Ablaze - 动漫视频观看应用",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0A0F",
+  "theme_color": "#FF4D2E",
+  "icons": [
+    {
+      "src": "/icons/Ablaze.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "key": "tb1",
+    "name": "🥑┃量子┃资源",
+    "api": "https://lzizy1.com/api.php/provide/vod",
+    "site": "https://lzizy1.com",
+    "group": "movie",
+    "maxH": 608,
+    "segMs": 365
+  }
+]

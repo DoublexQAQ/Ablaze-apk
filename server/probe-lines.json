@@ -1,0 +1,447 @@
+[
+  {
+    "src": "ffzy",
+    "title": "庆余年",
+    "line": "feifan",
+    "count": 31,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 1010
+  },
+  {
+    "src": "ffzy",
+    "title": "庆余年",
+    "line": "ffm3u8",
+    "count": 31,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 665,
+    "ms": 1330
+  },
+  {
+    "src": "ffzy",
+    "title": "狂飙",
+    "line": "feifan",
+    "count": 60,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 1649
+  },
+  {
+    "src": "ffzy",
+    "title": "狂飙",
+    "line": "ffm3u8",
+    "count": 60,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 69,
+    "ms": 4214
+  },
+  {
+    "src": "ffzy",
+    "title": "三体",
+    "line": "feifan",
+    "count": 8,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 595
+  },
+  {
+    "src": "ffzy",
+    "title": "三体",
+    "line": "ffm3u8",
+    "count": 8,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 922,
+    "ms": 754
+  },
+  {
+    "src": "ffzy",
+    "title": "繁花",
+    "line": "feifan",
+    "count": 80,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 655
+  },
+  {
+    "src": "ffzy",
+    "title": "繁花",
+    "line": "ffm3u8",
+    "count": 80,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 49,
+    "ms": 895
+  },
+  {
+    "src": "ffzy",
+    "title": "满江红",
+    "line": "feifan",
+    "count": 75,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 214
+  },
+  {
+    "src": "ffzy",
+    "title": "满江红",
+    "line": "ffm3u8",
+    "count": 75,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 33,
+    "ms": 1295
+  },
+  {
+    "src": "ffzy",
+    "title": "开端",
+    "line": "feifan",
+    "count": 15,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 1189
+  },
+  {
+    "src": "ffzy",
+    "title": "开端",
+    "line": "ffm3u8",
+    "count": 15,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 678,
+    "ms": 3438
+  },
+  {
+    "src": "wujin",
+    "title": "庆余年",
+    "line": "wjm3u8",
+    "count": 1,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "fetch failed",
+      "超时"
+    ],
+    "segs": 3633,
+    "ms": 0
+  },
+  {
+    "src": "wujin",
+    "title": "狂飙",
+    "line": "wjm3u8",
+    "count": 1,
+    "status": "flaky",
+    "good": 1,
+    "total": 3,
+    "kinds": [
+      "fetch failed",
+      "TS"
+    ],
+    "segs": 1427,
+    "ms": 8388
+  },
+  {
+    "src": "wujin",
+    "title": "三体",
+    "line": "wjm3u8",
+    "count": 8,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "fetch failed",
+      "超时"
+    ],
+    "segs": 1818,
+    "ms": 0
+  },
+  {
+    "src": "wujin",
+    "title": "繁花",
+    "line": "wjm3u8",
+    "count": 1,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "fetch failed"
+    ],
+    "segs": 3706,
+    "ms": 0
+  },
+  {
+    "src": "wujin",
+    "title": "满江红",
+    "line": "wjm3u8",
+    "count": 1,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "超时",
+      "fetch failed"
+    ],
+    "segs": 3333,
+    "ms": 0
+  },
+  {
+    "src": "wujin",
+    "title": "开端",
+    "line": "wjm3u8",
+    "count": 1,
+    "status": "flaky",
+    "good": 1,
+    "total": 3,
+    "kinds": [
+      "超时",
+      "fetch failed",
+      "TS"
+    ],
+    "segs": 2893,
+    "ms": 11075
+  },
+  {
+    "src": "bdzy",
+    "title": "庆余年",
+    "line": "dbm3u8",
+    "count": 25,
+    "status": "media-fail",
+    "ms": 261
+  },
+  {
+    "src": "bdzy",
+    "title": "狂飙",
+    "line": "dbm3u8",
+    "count": 1,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "JPEG(假)"
+    ],
+    "segs": 2415,
+    "ms": 1863
+  },
+  {
+    "src": "bdzy",
+    "title": "三体",
+    "line": "dbm3u8",
+    "count": 5,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "JPEG(假)"
+    ],
+    "segs": 676,
+    "ms": 1395
+  },
+  {
+    "src": "bdzy",
+    "title": "繁花",
+    "line": "dbm3u8",
+    "count": 41,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "JPEG(假)"
+    ],
+    "segs": 1102,
+    "ms": 5509
+  },
+  {
+    "src": "bdzy",
+    "title": "满江红",
+    "line": "dbm3u8",
+    "count": 10,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "JPEG(假)"
+    ],
+    "segs": 42,
+    "ms": 3944
+  },
+  {
+    "src": "bdzy",
+    "title": "开端",
+    "line": "dbm3u8",
+    "count": 1,
+    "status": "dead",
+    "good": 0,
+    "total": 3,
+    "kinds": [
+      "fetch failed",
+      "JPEG(假)"
+    ],
+    "segs": 2893,
+    "ms": 1860
+  },
+  {
+    "src": "ffzy5",
+    "title": "庆余年",
+    "line": "feifan",
+    "count": 31,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 646
+  },
+  {
+    "src": "ffzy5",
+    "title": "庆余年",
+    "line": "ffm3u8",
+    "count": 31,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 665,
+    "ms": 1318
+  },
+  {
+    "src": "ffzy5",
+    "title": "狂飙",
+    "line": "feifan",
+    "count": 60,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 648
+  },
+  {
+    "src": "ffzy5",
+    "title": "狂飙",
+    "line": "ffm3u8",
+    "count": 60,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 69,
+    "ms": 1203
+  },
+  {
+    "src": "ffzy5",
+    "title": "三体",
+    "line": "feifan",
+    "count": 8,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 590
+  },
+  {
+    "src": "ffzy5",
+    "title": "三体",
+    "line": "ffm3u8",
+    "count": 8,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 922,
+    "ms": 804
+  },
+  {
+    "src": "ffzy5",
+    "title": "繁花",
+    "line": "feifan",
+    "count": 80,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 747
+  },
+  {
+    "src": "ffzy5",
+    "title": "繁花",
+    "line": "ffm3u8",
+    "count": 80,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 49,
+    "ms": 1065
+  },
+  {
+    "src": "ffzy5",
+    "title": "满江红",
+    "line": "feifan",
+    "count": 75,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 244
+  },
+  {
+    "src": "ffzy5",
+    "title": "满江红",
+    "line": "ffm3u8",
+    "count": 75,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 33,
+    "ms": 1431
+  },
+  {
+    "src": "ffzy5",
+    "title": "开端",
+    "line": "feifan",
+    "count": 15,
+    "status": "master-not-m3u8",
+    "kind": "未知(3c)",
+    "ms": 765
+  },
+  {
+    "src": "ffzy5",
+    "title": "开端",
+    "line": "ffm3u8",
+    "count": 15,
+    "status": "playable",
+    "good": 3,
+    "total": 3,
+    "kinds": [
+      "TS"
+    ],
+    "segs": 678,
+    "ms": 1052
+  }
+]

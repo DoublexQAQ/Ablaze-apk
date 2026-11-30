@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Build output
+client/dist/
+server/dist/
+client/android/.gradle/
+client/android/.kotlin/
+client/android/build/
+client/android/app/build/
+client/android/capacitor-cordova-android-plugins/
+client/android/app/src/main/assets/
+client/android/app/src/main/res/xml/config.xml
+
+# Android signing secrets - never commit
+client/android/keystore.properties
+*.jks
+*.keystore
+
+# Release binaries: publish the APK only, never the keystore
+release/*
+!release/Ablaze-v1.0.apk
+!release/README.md
+!release/checksums.txt
+
+# Local Android config
+client/android/local.properties
+
+# Logs and TypeScript build info
+*.log
+*.tsbuildinfo
+
+# Temp / research / reverse-engineering artifacts
+_tools/
+_test_shots/
+_clicli_assets/
+_clicli_extract/
+EasyBangumi-main/
+null/
+PowerShell 7.6.4/
+clicli.apk
+Screenshot_*.jpg
+
+# Local-only docs (only README.md is uploaded)
+PRD.md
+TechnicalArchitecture.md
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Environment / secrets
+.env
+.env.*
+!.env.example

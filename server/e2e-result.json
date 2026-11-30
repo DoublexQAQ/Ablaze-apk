@@ -1,0 +1,23 @@
+{
+  "lineTexts": [
+    "ffm3u8可播",
+    "feifan失效"
+  ],
+  "state": {
+    "hasVideo": true,
+    "src": "blob:http://localhost:3000/13df671f-8c2c-480c-9c09-e8704c80e759",
+    "currentTime": 15.6,
+    "duration": 1267.9,
+    "paused": false,
+    "readyState": 4,
+    "videoWidth": 1920,
+    "videoHeight": 1080,
+    "bodyText": "ffm3u8\nfeifan\n608P\n1x\n1.25x\n1.5x\n2x\n选集\n选集"
+  },
+  "playedOk": true,
+  "errors": [],
+  "shots": [
+    "C:\\Users\\Double\\AppData\\Local\\Temp\\e2e-detail-lines.png",
+    "C:\\Users\\Double\\AppData\\Local\\Temp\\e2e-player.png"
+  ]
+}
