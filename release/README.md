@@ -42,18 +42,13 @@ shasum -a 256 Ablaze-v1.0.5.apk
 
 ### 更新日志
 
-**v1.0.5** — 固定页面骨架
+**v1.0.5** — 页面骨架修正
 
-- 重构高度链：`html`/`body` 锁 `overflow:hidden`，只有 `#root` 滚动
-- 状态栏留白从 `body` 的 padding 移到 `#root` 的 padding-top，内容不再被挤到可视区外
-- `#root` 的 `padding-bottom` 承担底部 safe-area，`.safe-bottom` 只补导航栏 88px，避免叠加两次
-- 加 `overscroll-behavior: none`，去掉下拉回弹
-
-- body 从 `min-height:100dvh` + `padding-top` 改为 `height:100%` + `box-sizing:border-box`，padding 不再额外撑高
-- html 锁 `height:100%` + `overflow:hidden`，页面滚动交给 body
-- #root 的 `min-height:100dvh` 改 `100%`
-- 加 `overscroll-behavior-y:none`，去掉下拉回弹
-
+- `#root` 去掉 padding-top，只做滚动容器；sticky 头部自己吸收状态栏高度（`.app-header`）
+- 标题栏滚动时贴屏幕顶边，标题文字从状态栏下沿开始，不再与内容粘连
+- 详情页/我的用 `.app-top-gap` 补顶部间距，并加固定遮罩防止滚动时状态栏透出内容
+- `html`/`body` 锁 `overflow:hidden`，整个页面不可拉动
+- `overscroll-behavior: none` 去掉下拉回弹
 **v1.0.4** — 原生下发安全区
 
 - 原生监听 WindowInsets，把系统栏/刘海真实像素值下发给 Web
