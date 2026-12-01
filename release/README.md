@@ -1,13 +1,13 @@
 # Release
 
-## Ablaze-v1.0.3.apk
+## Ablaze-v1.0.4.apk
 
 **正式签名版本** · 可以直接覆盖安装升级
 
 | 项 | 值 |
 |---|---|
 | 包名 | `com.ablaze.app` |
-| 版本 | 1.0.3 (versionCode 13) |
+| 版本 | 1.0.4 (versionCode 14) |
 | 大小 | 9.2 MB |
 | 最低系统 | Android 7.0 (API 24) |
 | 签名 | `CN=Ablaze, O=DoublexQAQ` |
@@ -16,7 +16,7 @@
 ### 安装
 
 ```bash
-adb install -r Ablaze-v1.0.3.apk
+adb install -r Ablaze-v1.0.4.apk
 ```
 
 或传到手机点击安装（需允许「未知来源」）。
@@ -25,10 +25,10 @@ adb install -r Ablaze-v1.0.3.apk
 
 ```bash
 # Windows
-certutil -hashfile Ablaze-v1.0.3.apk SHA256
+certutil -hashfile Ablaze-v1.0.4.apk SHA256
 
 # Linux / macOS
-shasum -a 256 Ablaze-v1.0.3.apk
+shasum -a 256 Ablaze-v1.0.4.apk
 ```
 
 和 `checksums.txt` 对比。
@@ -41,6 +41,14 @@ shasum -a 256 Ablaze-v1.0.3.apk
 | debug 版 | 需先卸载（签名不同） |
 
 ### 更新日志
+
+**v1.0.4** — 原生下发安全区
+
+- 原生监听 WindowInsets，把系统栏/刘海真实像素值下发给 Web
+- CSS 变量改为 `--inset-*` 优先，`env()` 兜底（WebView 的 env() 部分机型返回 0）
+- 全屏时 `--inset-*` 全部归零，退出恢复
+- 全屏强制清 WebView 及其父容器 padding/margin
+- 全屏按钮加大到 40px 高、加 `touchAction` 防误判
 
 **v1.0.3** — 真正全屏
 
