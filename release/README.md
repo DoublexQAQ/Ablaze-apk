@@ -42,13 +42,13 @@ shasum -a 256 Ablaze-v1.0.5.apk
 
 ### 更新日志
 
-**v1.0.5** — 页面骨架修正
+**v1.0.5** — 修掉刘海反复出现
 
-- `#root` 去掉 padding-top，只做滚动容器；sticky 头部自己吸收状态栏高度（`.app-header`）
-- 标题栏滚动时贴屏幕顶边，标题文字从状态栏下沿开始，不再与内容粘连
-- 详情页/我的用 `.app-top-gap` 补顶部间距，并加固定遮罩防止滚动时状态栏透出内容
-- `html`/`body` 锁 `overflow:hidden`，整个页面不可拉动
-- `overscroll-behavior: none` 去掉下拉回弹
+- 全屏刘海模式改用 `SHORT_EDGES`（原来 `ALWAYS` 在系统「刘海=默认」时会被反复重算）
+- 系统栏行为从 `BY_SWIPE` 改为 `BY_TOUCH`，滑动不再唤出系统栏
+- 加沉浸守护：全屏时每 1.2s 检查系统栏是否被放回，最多重试 5 次
+- `onResume` 不再打断全屏：`immersiveNow` 为真时跳过竖屏恢复，`/watch` 也算播放页
+- 退出全屏顺序调整：先 `setImmersive(false)` 再恢复 inset，避免读到残留值
 **v1.0.4** — 原生下发安全区
 
 - 原生监听 WindowInsets，把系统栏/刘海真实像素值下发给 Web
