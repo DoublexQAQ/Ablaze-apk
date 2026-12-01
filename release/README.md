@@ -1,13 +1,13 @@
 # Release
 
-## Ablaze-v1.0.apk
+## Ablaze-v1.0.1.apk
 
 **正式签名版本** · 可以直接覆盖安装升级
 
 | 项 | 值 |
 |---|---|
 | 包名 | `com.ablaze.app` |
-| 版本 | 1.0 (versionCode 10) |
+| 版本 | 1.0.1 (versionCode 11) |
 | 大小 | 9.2 MB |
 | 最低系统 | Android 7.0 (API 24) |
 | 签名 | `CN=Ablaze, O=DoublexQAQ` |
@@ -16,31 +16,42 @@
 ### 安装
 
 ```bash
-adb install Ablaze-v1.0.apk
+adb install -r Ablaze-v1.0.1.apk
 ```
 
-或直接传到手机点击安装（需要允许「未知来源」）。
+或传到手机点击安装（需允许「未知来源」）。
 
 ### 校验
 
 ```bash
 # Windows
-certutil -hashfile Ablaze-v1.0.apk SHA256
+certutil -hashfile Ablaze-v1.0.1.apk SHA256
 
 # Linux / macOS
-shasum -a 256 Ablaze-v1.0.apk
+shasum -a 256 Ablaze-v1.0.1.apk
 ```
 
 和 `checksums.txt` 对比。
 
-### 升级注意
+### 升级路径
 
-- 从 **debug 版**升级需要先卸载（签名不同，会报 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`）
-- 从 **旧 release 版**升级可直接覆盖，观看记录保留
+| 从 | 操作 |
+|---|---|
+| v1.0.1 之前任意 release 版 | 直接覆盖安装 |
+| debug 版 | 需先卸载（签名不同） |
 
 ### 更新日志
 
-**v1.0** — 首个正式版 + 2026-12-01 修复
+**v1.0.1** — 全屏与刘海屏修复
+
+- 修复刘海屏/挖孔屏全屏铺不满（`layoutInDisplayCutoutMode = SHORT_EDGES`）
+- 修复横屏切换后 WebView 未重新测量，画面只占左半边
+- 全屏容器改用 `100dvh` + 安全区内边距，控制条避开刘海与手势条
+- 修复 Android 12+ 启动白屏（`postSplashScreenTheme`）
+- 缓冲按设备内存分级：低端 40s / 中端 60s / 高端 90s
+- 卡顿自愈：30 秒内卡 3 次自动降一档
+
+**v1.0** — 首个正式版
 
 - 多源聚合（非凡/量子），线路实测探活
 - 内嵌播放器，上半屏视频下半屏选集
@@ -48,12 +59,3 @@ shasum -a 256 Ablaze-v1.0.apk
 - 腾讯视频式底部控制条，3 秒自动隐藏
 - 跨源进度合并，换站续播
 - 主页分类：国产剧 → 动漫 → 其他
-- 智能起播（预缓冲 3 秒），实测卡顿从 4/20 次降到 0/20
-
-### 2026-12-01 更新
-
-- 修复部分机型启动白屏（补 postSplashScreenTheme）
-- 修复 colors.xml 缺失导致的主题引用悬空
-- 缓冲按设备内存分级：低端 40s / 中端 60s / 高端 90s
-- 起播预缓冲：低端 5s，其余 4s
-- 卡顿自愈：30 秒内卡 3 次自动降一档
