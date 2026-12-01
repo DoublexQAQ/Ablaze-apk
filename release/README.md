@@ -1,13 +1,13 @@
 # Release
 
-## Ablaze-v1.0.2.apk
+## Ablaze-v1.0.3.apk
 
 **正式签名版本** · 可以直接覆盖安装升级
 
 | 项 | 值 |
 |---|---|
 | 包名 | `com.ablaze.app` |
-| 版本 | 1.0.2 (versionCode 12) |
+| 版本 | 1.0.3 (versionCode 13) |
 | 大小 | 9.2 MB |
 | 最低系统 | Android 7.0 (API 24) |
 | 签名 | `CN=Ablaze, O=DoublexQAQ` |
@@ -16,7 +16,7 @@
 ### 安装
 
 ```bash
-adb install -r Ablaze-v1.0.2.apk
+adb install -r Ablaze-v1.0.3.apk
 ```
 
 或传到手机点击安装（需允许「未知来源」）。
@@ -25,10 +25,10 @@ adb install -r Ablaze-v1.0.2.apk
 
 ```bash
 # Windows
-certutil -hashfile Ablaze-v1.0.2.apk SHA256
+certutil -hashfile Ablaze-v1.0.3.apk SHA256
 
 # Linux / macOS
-shasum -a 256 Ablaze-v1.0.2.apk
+shasum -a 256 Ablaze-v1.0.3.apk
 ```
 
 和 `checksums.txt` 对比。
@@ -41,6 +41,14 @@ shasum -a 256 Ablaze-v1.0.2.apk
 | debug 版 | 需先卸载（签名不同） |
 
 ### 更新日志
+
+**v1.0.3** — 真正全屏
+
+- 解除 `#root` 的 480px 宽度限制（1920 宽视口里内容只占中间 480px，左侧留黑边、按钮偏右）
+- 全屏时用 JS 读取 `innerWidth/innerHeight` 写死容器尺寸，不依赖 CSS 的 dvh 时序
+- API 30+ 刘海模式改用 `ALWAYS`，API 28-29 用 `SHORT_EDGES`
+- 主题层加 `windowLayoutInDisplayCutoutMode=shortEdges`，配合运行时设置双保险
+- 全屏分 5 次补应用（120/260/450/700/1000ms）
 
 **v1.0.2** — 刘海屏只在全屏时去掉
 
