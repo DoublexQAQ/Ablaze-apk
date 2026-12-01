@@ -9,13 +9,13 @@
 
 ## 下载
 
-**最新版本：v1.0.4**（Android 7.0+）
+**最新版本：v1.0.5**（Android 7.0+）
 
 ```
-release/Ablaze-v1.0.4.apk   9.2 MB
+release/Ablaze-v1.0.5.apk   9.2 MB
 ```
 
-> 包名 `com.ablaze.app` · versionCode 14 · versionName 1.0.4
+> 包名 `com.ablaze.app` · versionCode 15 · versionName 1.0.5
 
 ---
 
@@ -119,7 +119,7 @@ Ablaze-upload/
 │       │   └── tvbox.ts              TVBox 配置解析
 │       └── proxy/media.ts            m3u8 重写 + 分片代理
 ├── release/
-│   └── Ablaze-v1.0.4.apk           正式版安装包
+│   └── Ablaze-v1.0.5.apk           正式版安装包
 └── README.md
 ```
 
