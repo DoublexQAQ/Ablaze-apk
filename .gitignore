@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────
+#  源码只留在本地，不入库。
+#  仓库只发布 APK。
+#  https://github.com/DoublexQAQ/Ablaze-apk
+# ─────────────────────────────────────────────
+
+# 源码目录 — 本地保留，git 忽略
+client/
+server/
+node_modules/
+
+# 本地文档与依赖清单
+INTEGRATION.md
+STABILITY.md
+PRD.md
+TechnicalArchitecture.md
+package.json
+package-lock.json
+
+# 签名密钥 — 永不入库
+*.jks
+*.keystore
+keystore.properties
+
+# 构建产物 / 日志
+client/dist/
+server/dist/
+*.log
+*.tsbuildinfo
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# 环境变量
+.env
+.env.*
+
+# ── 放行清单（必须写在最后，后面的规则优先）──
+!.gitignore
+!README.md
+!ablaze图标.png
+!release/
+!release/**
