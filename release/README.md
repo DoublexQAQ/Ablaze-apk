@@ -42,7 +42,12 @@ shasum -a 256 Ablaze-v1.0.5.apk
 
 ### 更新日志
 
-**v1.0.5** — 修掉页面能被拉动
+**v1.0.5** — 固定页面骨架
+
+- 重构高度链：`html`/`body` 锁 `overflow:hidden`，只有 `#root` 滚动
+- 状态栏留白从 `body` 的 padding 移到 `#root` 的 padding-top，内容不再被挤到可视区外
+- `#root` 的 `padding-bottom` 承担底部 safe-area，`.safe-bottom` 只补导航栏 88px，避免叠加两次
+- 加 `overscroll-behavior: none`，去掉下拉回弹
 
 - body 从 `min-height:100dvh` + `padding-top` 改为 `height:100%` + `box-sizing:border-box`，padding 不再额外撑高
 - html 锁 `height:100%` + `overflow:hidden`，页面滚动交给 body
