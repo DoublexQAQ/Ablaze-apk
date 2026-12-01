@@ -1,13 +1,13 @@
 # Release
 
-## Ablaze-v1.0.1.apk
+## Ablaze-v1.0.2.apk
 
 **正式签名版本** · 可以直接覆盖安装升级
 
 | 项 | 值 |
 |---|---|
 | 包名 | `com.ablaze.app` |
-| 版本 | 1.0.1 (versionCode 11) |
+| 版本 | 1.0.2 (versionCode 12) |
 | 大小 | 9.2 MB |
 | 最低系统 | Android 7.0 (API 24) |
 | 签名 | `CN=Ablaze, O=DoublexQAQ` |
@@ -16,7 +16,7 @@
 ### 安装
 
 ```bash
-adb install -r Ablaze-v1.0.1.apk
+adb install -r Ablaze-v1.0.2.apk
 ```
 
 或传到手机点击安装（需允许「未知来源」）。
@@ -25,10 +25,10 @@ adb install -r Ablaze-v1.0.1.apk
 
 ```bash
 # Windows
-certutil -hashfile Ablaze-v1.0.1.apk SHA256
+certutil -hashfile Ablaze-v1.0.2.apk SHA256
 
 # Linux / macOS
-shasum -a 256 Ablaze-v1.0.1.apk
+shasum -a 256 Ablaze-v1.0.2.apk
 ```
 
 和 `checksums.txt` 对比。
@@ -41,6 +41,13 @@ shasum -a 256 Ablaze-v1.0.1.apk
 | debug 版 | 需先卸载（签名不同） |
 
 ### 更新日志
+
+**v1.0.2** — 刘海屏只在全屏时去掉
+
+- `targetSdk` 从 36 降到 34：35+ 系统强制 edge-to-edge，所有页面都被顶到刘海下且无法关闭
+- 全屏用 `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS`，其他界面 `NEVER`
+- CSS 用 `data-fullscreen` 标记，只在真全屏取消安全区（原来 `data-page='play'` 连半屏也去掉了）
+- 全屏分 180/420/800ms 三次补应用，覆盖「先转屏后算刘海」的时间差
 
 **v1.0.1** — 全屏与刘海屏修复
 
