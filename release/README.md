@@ -52,17 +52,42 @@ shasum -a 256 Ablaze-v1.0.7.apk
 - 全屏底部控制条重做：进度条 3→4px、热区 24→32px、圆点拖动放大、按钮统一 32px 高
 - 全屏选集面板改为底部弹出（原来右侧硬切），顶部带进度条与时间
 
-iQOO / vivo 刘海问题
+iQOO / vivo 刘海问题（核心修复）
 
-- 修复「刘海反复出现」：沉浸守护的 `guardRetry` 不再归零，消除死循环重试
-- 修复「恢复竖屏后一边有黑边」：退出全屏时强制 `resetCutoutToNever()` 并清空前端 `--cutout-*` 变量
-- 左右安全区只在横屏生效，竖屏禁用（防止横屏残留值）
-- vivo/iQOO/OPPO/realme/OnePlus/Meizu 自动降级到 `SHORT_EDGES`（这类 ROM 在 `ALWAYS` 下会反复重算 inset）
+**根因：Capacitor 8 已知 bug #8651**
+
+`SystemBars.java` 里：
+
+```java
+boolean shouldPassthroughInsets =
+    getWebViewMajorVersion() >= WEBVIEW_VERSION_WITH_SAFE_AREA_FIX && hasViewportCover;
+```
+
+WebView 版本 < 140 时 `shouldPassthroughInsets = false`，走下面的分支：
+
+```java
+v.setPadding(systemBarsInsets.left, systemBarsInsets.top, ...);
+```
+
+给 WebView 父容器设 `padding-left = 刘海宽度`。iQOO 出厂 WebView 通常低于 140，所以：
+- 横屏全屏：左边 padding = 刘海宽度 → 画面缩进
+- 退出竖屏：inset 未及时更新时 left padding 残留 → 左边一直多出一块
+
+修复：
+
+- `capacitor.config.ts` 加 `SystemBars: { insetsHandling: 'disable' }`，禁用 Capacitor 的 inset 自动处理（**必须跑 `npx cap sync android` 才会写进 APK**）
+- `forceRelayout()` 无条件清 WebView 及其父容器 padding（原来只在全屏时清，退出后残留）
+- 沉浸守护 `guardRetry` 不再归零，消除死循环重试
+- 退出全屏强制 `resetCutoutToNever()` 并清空前端 `--cutout-*` 变量
+- 横屏全屏统一 `ALWAYS`（`SHORT_EDGES` 会保留刘海侧安全区，就是「左边黑边」）
+- `reapplyImmersive` / `applySystemBars` 两套系统栏 API 改 if/else 分离，不再互相撤销
+- `postRelayout` 只调 `updateCutoutMode()`，不走完整 `applySystemBars`
+- 竖屏 `--sal/--sar` 恒为 0，只有横屏媒体查询才取 cutout 值
 
 Android 15+ 强制 edge-to-edge
 
-- 不再靠 `immersiveNow` 单条件判断，改问系统 `isVisible(statusBars)`
-- 检测到 edge-to-edge 时下发真实 inset，让 Web 自己补 padding
+- inset 下发不再靠 `isVisible(statusBars)` 判断（该值在 edge-to-edge 下也是 true，判定失效）
+- 改为始终下发真实 inset，由前端按全屏状态决定怎么用
 
 源
 
